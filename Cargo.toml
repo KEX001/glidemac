@@ -1,0 +1,37 @@
+[package]
+name = "glide"
+version = "1.2.0"
+edition = "2024"
+default-run = "Glide"
+description = "Glide Mac — a liquid glass mouse cursor for macOS that glides"
+license = "MIT"
+
+[[bin]]
+name = "Glide"
+path = "src/main.rs"
+
+[[bin]]
+name = "GlidePanel"
+path = "src/panel.rs"
+
+[dependencies]
+tiny-skia = "0.12.0"
+ttf-parser = "0.25.1"
+tao = "0.38.1"
+wry = "0.58.3"
+block2 = "0.6"
+libc = "0.2"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", features = ["NSArray", "NSData", "NSDictionary", "NSGeometry", "NSRunLoop", "NSString", "NSTimer", "NSThread", "NSValue", "NSUserDefaults"] }
+objc2-core-foundation = { version = "0.3", features = ["CFCGTypes"] }
+objc2-app-kit = { version = "0.3", features = ["NSApplication", "NSBitmapImageRep", "NSColor", "NSCursor", "NSEvent", "NSGraphics", "NSGraphicsContext", "NSImage", "NSMenu", "NSMenuItem", "NSPasteboard", "NSRunningApplication", "NSScreen", "NSSound", "NSStatusBar", "NSStatusBarButton", "NSStatusItem", "NSView", "NSWindow", "NSAppearance", "NSWorkspace"] }
+objc2-core-graphics = { version = "0.3", features = ["CGColorSpace", "CGDataProvider", "CGDirectDisplay", "CGEvent", "CGEventTypes", "CGImage", "CGRemoteOperation", "CGWindow", "CGWindowLevel"] }
+objc2-quartz-core = { version = "0.3", features = ["CALayer", "CATransaction"] }
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = true
+panic = "abort"
+strip = true
